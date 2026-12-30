@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBook</title>
+<style>
+body {
+    background-color: #dcd3f7;
+    font-family:Arial, Helvetica, sans-serif;
+    margin: 20;
+    padding: 30px;
+}
+#container{
+    background-color: #f8f5ff;
+    width:80%
+    margin: 40px auto;
+    padding: 50px;
+    border-radius:20px;
+    text-align: center;
+}
+h1 {
+    color:#171717;
+    font-size:50px;
+}
+p {
+    font-size: 25px;
+}
+#actions{
+    margin-top:30px;
+}
+button{
+    background-color: #7028d8;
+    color: white;
+    border:none;
+    padding: 14px 20px;
+    margin:8px;
+    border-radius: 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #5520a8;
+}
+#hidden{
+    margin-top: 15px;
+    font-size:20px;
+    font-weight: bold;
+    color: #5420a5;
+}
+
+</style>
+</head>
+<body>
+<div id= "container">
+    <h1>Welcome to MediBook</h1>
+    <p>Your Health Our Priority</p>
+<div id="actions">
+    <button onclick="showDoctors()">Our Doctors</button>
+    <button onclick="showAppointments()">Book Appointments</button>
+    <button onclick="showContact()">Contact Us</button>
+</div>
+<div id="doctors" hidden>
+    <h2>Our Doctors</h2>
+
+    <p>General Physician</p>
+    <p>Dermatologist</p>
+    <p>Cardiologist</p>
+    <p>Dentist</p>
+</div>
+<div id="appointments" hidden>
+    <h2>Book Your Appointment</h2>
+
+    <input type="text" 
+    placeholder="Enter Your Name">
+    <input type="date">
+    <button>Confirm Appointment</button>
+</div>
+<div id="Contact" hidden>
+    <h2>Contact Us</h2>
+    <p>Phone: +917304841268</p>
+    <p>Email: support@medibook.com</p>
+    <p>We are here to help you!</p>
+</div>
+<div id="hidden" hidden></div>
+</div>
+<script>
+    let box = document.getElementById("hidden");
+
+function showDoctors()
+{
+    box.hidden = false;
+  box.innerText = "Our Doctors: General Physician, Dermatologist, Cardiologist and Dentist.";
+}
+
+
+function showAppointments()
+{
+    box.hidden = false;
+    box.innerHTML = `
+    <h3>Book your Appointment</h3>
+    <input type = "text" placeholder="Enter Your Name">
+    <br><br>
+    
+   <input type = "date">
+    <br><br>
+    
+    <input type ="text" placeholder="Enter Your Phone Number">
+    <br><br>
+
+    <button onclick="confirmAppointment()">Confirm Appointment</button> ` ;
+}
+function confirmAppointment()
+{
+    box.innerHTML = `
+    
+    <p>Your Appointment has been confirmed successfully!</p>`;
+}
+
+function showContact()
+{
+    box.hidden = false;
+    box.innerHTML = `
+        <h3>Contact Us</h3>
+
+        <p>Phone: +91 7304841268</p>
+
+        <p>Email: support@medibook.com</p>
+
+        <p>We are here to help you!</p>
+    `;
+}
+
+</script>
+</body>
+</html>
